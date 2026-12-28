@@ -5,7 +5,7 @@
 
 | Name | Version |
 | ---- | ------- |
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | 1.17.2 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | 1.17.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.100.0 |
 
 ## Providers

@@ -2,7 +2,7 @@
 # the ECS tasks the rule starts, and reads back what the emulator stored. The aws CLI only goes through floci-aws.sh,
 # which refuses any endpoint other than a local one.
 terraform {
-  required_version = "1.17.2"
+  required_version = "1.17.3"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
