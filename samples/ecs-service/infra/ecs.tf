@@ -101,7 +101,7 @@ module "ecs_service" {
       readonly_root_filesystem = false
 
       # public.ecr.aws/nginx/nginx through the ECR Public pull through cache of the base stack (no NAT gateway)
-      image = "${local.ecr_public_cache}/nginx/nginx:1.30.6@sha256:2e92d5fff8ca7a6a1d64aa6853d96ef739acec5bbb5f3731200163865ceb3679"
+      image = "${local.ecr_public_cache}/nginx/nginx:1.30.9@sha256:ea96e42f0971b6103caa4f3fa60a00593eb11992fcde4537cc7cc6c090ea00f0"
       port_mappings = [
         {
           name          = local.container_name
