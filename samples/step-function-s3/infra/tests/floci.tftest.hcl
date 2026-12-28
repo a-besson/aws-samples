@@ -47,13 +47,14 @@ provider "aws" {
 }
 
 # The base stack lives in the real S3 backend: its outputs are replaced by the default network of the emulator.
+# Floci >= 2.6 derives the ids of the default VPC and subnets from the region: the same ones in every container.
 override_data {
   target = data.terraform_remote_state.vpc
   values = {
     outputs = {
-      vpc_id                         = "vpc-default-eu-west-3"
+      vpc_id                         = "vpc-10dff3c350ce3f40b"
       vpc_cidr                       = "172.31.0.0/16"
-      subnets_private_ids            = ["subnet-default-eu-west-3-a", "subnet-default-eu-west-3-b"]
+      subnets_private_ids            = ["subnet-8f909821921c3ffca", "subnet-7c33e29c9b4c3e78b"]
       kms_key_arn                    = "arn:aws:kms:eu-west-3:000000000000:key/00000000-0000-0000-0000-000000000000"
       ecr_public_pull_through_prefix = "ecr-public"
     }
