@@ -31,7 +31,6 @@ provider "aws" {
 }
 
 # The base stack lives in the real S3 backend: its outputs are replaced by the default network of Floci.
-# Floci >= 2.6 derives the ids of the default VPC and subnets from the region: the same ones in every container.
 override_data {
   target = data.terraform_remote_state.vpc
   values = {

@@ -18,7 +18,7 @@ variables {
   floci_endpoint = "http://localhost:4566"
   state_bucket   = "floci-state"
   # the pull through cache of the base stack does not exist in the emulator: the public image, same tag and digest
-  job_image            = "public.ecr.aws/aws-cli/aws-cli:2.39.6@sha256:eccdb3ec77e159d43ca6a750a70738c546883138be7f094498294a1477ec7e42"
+  job_image            = "public.ecr.aws/aws-cli/aws-cli:2.44.5@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835"
   job_cpu_architecture = "X86_64"
 }
 
@@ -47,7 +47,6 @@ provider "aws" {
 }
 
 # The base stack lives in the real S3 backend: its outputs are replaced by the default network of the emulator.
-# Floci >= 2.6 derives the ids of the default VPC and subnets from the region: the same ones in every container.
 override_data {
   target = data.terraform_remote_state.vpc
   values = {

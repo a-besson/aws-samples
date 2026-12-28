@@ -12,7 +12,7 @@ resource "aws_ecs_task_definition" "batch" {
     {
       name = "batch-job"
       # public.ecr.aws/amazonlinux/amazonlinux through the ECR Public pull through cache of the base stack
-      image     = "${local.ecr_public_cache}/amazonlinux/amazonlinux:2023.12.20261102.0@sha256:381352c430f36d8aa6b8b670de06e7e4e5642fe0cb9dbd463bb8d1e79aefc0c7"
+      image     = "${local.ecr_public_cache}/amazonlinux/amazonlinux:2023.12.20261217.0@sha256:fac8d9a44a3e7aa9bdff0457e32af541b2b317fe9673bf6cca3f0fc61f4670db"
       essential = true
       command   = ["echo", "Hello from ECS Task!"]
       logConfiguration = {

@@ -1,11 +1,13 @@
 # CHANGELOG-IA.md - Decision Tracking
 
-## [2026-12-28] - Daily Log - Renovate merges only on a green pipeline, `main` repaired
+## [2026-12-28] - Daily Log - Restore a green CI and harden dependency updates
 
-- **renovate**: `platformAutomerge: false`. The ruleset of `main` had no required status check, so GitHub's native auto-merge merged each pull request a few seconds after its creation, before its checks ended: #60 to #89 were all merged with a red pipeline. Renovate now merges by itself, once every check has succeeded.
-- **ruleset (GitHub setting, not in code)**: `pre-commit`, `codeql`, `kics` and `trivy` are to be required on `main`. The `build-<sample>` checks are left out: their `paths` filter would leave the other pull requests pending forever.
-- **renovate**: `ignorePaths` overrides the one of `config:recommended`, which skips `**/tests/**`: #60 moved Terraform to 1.17.3 everywhere but in the test modules (`tests/e2e`, `tests/fixtures/acm`), and every `init` failed since then. Those pins are now 1.17.3 and follow the others; `TFDOCS.md` regenerated.
-- **tests**: Floci 2.6.0 (#53) renamed the default VPC and subnets (`vpc-default-<region>` to AWS-like ids, derived from the region): new ids in the five tests that use them.
+- **msk-akhq (security)**: AKHQ `0.28.0` → `0.29.2`: the image goes from 63 HIGH/CRITICAL CVEs (2 critical) to 12 (Trivy, arm64), and 0.29.1/0.29.2 carry AKHQ authorization fixes. It moves to Micronaut 5: checked locally with the configuration of the task definition (basic auth, admin and anonymous access, MSK IAM client creation, topics of a local Kafka 3.9), not against MSK. Copy the new image to the private ECR (`crane cp`, README) before applying.
+- **tests**: Floci 2.6.0 (merged in #53, 2026-12-07) changed the IDs of its default VPC and subnets (`vpc-default-*` became AWS-style IDs, identical from one container to the next): the `floci.tftest.hcl` files still passed the old ones, so `ecs-service`, `msk-akhq`, `step-function-s3` and `ecs-task-s3` failed on a VPC or subnet lookup. The new IDs replace them.
+- **renovate**: `tests/` is scanned again (`ignorePresets`), so the test modules move with their stacks; `platformAutomerge` is off, so Renovate merges only once every check passed (GitHub auto-merge waits for none here); the CI tests the Lambda code on Python 3.13 again (#12 had moved it to 3.15) and Renovate keeps it below 3.14.
+- **ci**: Renovate moved Terraform to 1.17.3 (#60) everywhere but the five modules under `tests/`, which `config:recommended` ignores, so `lint`, `terraform-test` and `pre-commit` failed on `Unsupported Terraform Core version`: aligned on 1.17.3, `TFDOCS.md` regenerated. Both failures were merged anyway: the ruleset requires no status check.
+- **images (security)**: nothing updates or scans the images pinned in HCL, and they had fixable HIGH/CRITICAL CVEs (Trivy image, arm64): nginx `1.30.6` → `1.30.9` (68 fixable → 0), amazonlinux `2023.12.20261102.0` → `2023.12.20261217.0` (84 → 1), aws-cli `2.39.6` → `2.44.5` (86 → 0), newest releases at least 7 days old needed to get there, pinned by tag and ECR Public digest. The README warm-up list follows: pull the new tags before deploying.
+- **docs**: `README.md` and `AGENTS.md` state the merge rule: Renovate waits for every check, and the ruleset of `main` (GitHub setting, not in code) requires `pre-commit`, `codeql`, `kics` and `trivy`. The `build-<sample>` checks cannot be required: their `paths` filter would leave the other pull requests pending forever.
 
 ## [2026-11-14] - Daily Log - CHANGELOG-IA rename, global review: toolchain, CI supply chain and sample fixes, four event-driven samples
 

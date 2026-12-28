@@ -36,11 +36,11 @@
 
 ```bash
 aws ecr get-login-password --region eu-west-3 | podman login --username AWS --password-stdin **********.dkr.ecr.eu-west-3.amazonaws.com
-podman pull --platform linux/amd64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/nginx/nginx:1.30.6
-podman pull --platform linux/amd64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/amazonlinux/amazonlinux:2023.12.20261102.0
+podman pull --platform linux/amd64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/nginx/nginx:1.30.9
+podman pull --platform linux/amd64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/amazonlinux/amazonlinux:2023.12.20261217.0
 # the job of step-function-s3 and ecs-task-s3 runs on ARM64 by default (job_cpu_architecture): pull that platform
-podman pull --platform linux/arm64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/aws-cli/aws-cli:2.39.6
-crane digest **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/nginx/nginx:1.30.6   # must match ecs-service/infra/ecs.tf
+podman pull --platform linux/arm64 **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/aws-cli/aws-cli:2.44.5
+crane digest **********.dkr.ecr.eu-west-3.amazonaws.com/ecr-public/nginx/nginx:1.30.9   # must match ecs-service/infra/ecs.tf
 ```
 
 ### Governance (AWS Config)

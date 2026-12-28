@@ -4,6 +4,7 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests"
   ],
+  "ignorePresets": [":ignoreModulesAndTests"],
   "customManagers": [
     {
       "description": "Floci emulator and KICS scanner images, pinned by tag and digest in the root Taskfile",
@@ -13,11 +14,10 @@
       "datasourceTemplate": "docker"
     }
   ],
-  "ignorePaths": ["**/node_modules/**"],
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": false,
   "automergeStrategy": "squash",
+  "platformAutomerge": false,
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "7 days",
   "packageRules": [
@@ -29,6 +29,12 @@
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "The Python code of the Lambdas is tested on its runtime (3.13, the newest the pinned aws provider accepts)",
+      "matchFileNames": [".github/workflows/_build-sample.yml"],
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.14"
     }
   ]
 }
