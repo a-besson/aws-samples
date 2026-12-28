@@ -1,5 +1,10 @@
 # CHANGELOG-IA.md - Decision Tracking
 
+## [2026-12-28] - Daily Log - Restore a green CI and harden dependency updates
+
+- **tests**: Floci 2.6.0 (merged in #53, 2026-12-07) changed the IDs of its default VPC and subnets (`vpc-default-*` became AWS-style IDs, identical from one container to the next): the `floci.tftest.hcl` files still passed the old ones, so `ecs-service`, `msk-akhq`, `step-function-s3` and `ecs-task-s3` failed on a VPC or subnet lookup. The new IDs replace them.
+- **ci**: Renovate moved Terraform to 1.17.3 (#60) everywhere but the five modules under `tests/`, which `config:recommended` ignores, so `lint`, `terraform-test` and `pre-commit` failed on `Unsupported Terraform Core version`: aligned on 1.17.3, `TFDOCS.md` regenerated. Both failures were merged anyway: the ruleset requires no status check.
+
 ## [2026-11-14] - Daily Log - CHANGELOG-IA rename, global review: toolchain, CI supply chain and sample fixes, four event-driven samples
 
 - Renamed `SPECS.md` to `CHANGELOG-IA.md` (history preserved) to match the naming convention used in sibling repositories; updated the one reference in `AGENTS.md`.
