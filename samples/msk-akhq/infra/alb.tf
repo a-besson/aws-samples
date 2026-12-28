@@ -22,13 +22,14 @@ resource "aws_alb_target_group" "app" {
   vpc_id      = local.states.vpc.vpc_id
   target_type = "ip"
 
+  # AKHQ redirects "/" to "/ui" (307): probe the page that answers 200 without authentication
   health_check {
     healthy_threshold   = "3"
     interval            = "30"
     protocol            = "HTTP"
     matcher             = "200"
     timeout             = "3"
-    path                = "/"
+    path                = "/ui"
     unhealthy_threshold = "2"
   }
   tags = local.tags

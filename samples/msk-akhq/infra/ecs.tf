@@ -44,6 +44,8 @@ resource "aws_ecs_service" "ecs_service" {
   deployment_maximum_percent         = 200
   launch_type                        = "FARGATE"
   scheduling_strategy                = "REPLICA"
+  # AKHQ is a JVM: without a grace period (default 0), a slow start fails the ALB checks and ECS replaces the task
+  health_check_grace_period_seconds = 60
 
   deployment_circuit_breaker {
     enable   = true
