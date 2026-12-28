@@ -2,6 +2,7 @@
 
 ## [2026-12-28] - Daily Log - Restore a green CI and harden dependency updates
 
+- **msk-akhq (security)**: AKHQ `0.28.0` → `0.29.2`: the image goes from 63 HIGH/CRITICAL CVEs (2 critical) to 12 (Trivy, arm64), and 0.29.1/0.29.2 carry AKHQ authorization fixes. It moves to Micronaut 5: checked locally with the configuration of the task definition (basic auth, admin and anonymous access, MSK IAM client creation, topics of a local Kafka 3.9), not against MSK. Copy the new image to the private ECR (`crane cp`, README) before applying.
 - **tests**: Floci 2.6.0 (merged in #53, 2026-12-07) changed the IDs of its default VPC and subnets (`vpc-default-*` became AWS-style IDs, identical from one container to the next): the `floci.tftest.hcl` files still passed the old ones, so `ecs-service`, `msk-akhq`, `step-function-s3` and `ecs-task-s3` failed on a VPC or subnet lookup. The new IDs replace them.
 - **ci**: Renovate moved Terraform to 1.17.3 (#60) everywhere but the five modules under `tests/`, which `config:recommended` ignores, so `lint`, `terraform-test` and `pre-commit` failed on `Unsupported Terraform Core version`: aligned on 1.17.3, `TFDOCS.md` regenerated. Both failures were merged anyway: the ruleset requires no status check.
 
