@@ -1,5 +1,12 @@
 # CHANGELOG-IA.md - Decision Tracking
 
+## [2026-12-28] - Daily Log - Renovate merges only on a green pipeline, `main` repaired
+
+- **renovate**: `platformAutomerge: false`. The ruleset of `main` had no required status check, so GitHub's native auto-merge merged each pull request a few seconds after its creation, before its checks ended: #60 to #89 were all merged with a red pipeline. Renovate now merges by itself, once every check has succeeded.
+- **ruleset (GitHub setting, not in code)**: `pre-commit`, `codeql`, `kics` and `trivy` are to be required on `main`. The `build-<sample>` checks are left out: their `paths` filter would leave the other pull requests pending forever.
+- **renovate**: `ignorePaths` overrides the one of `config:recommended`, which skips `**/tests/**`: #60 moved Terraform to 1.17.3 everywhere but in the test modules (`tests/e2e`, `tests/fixtures/acm`), and every `init` failed since then. Those pins are now 1.17.3 and follow the others; `TFDOCS.md` regenerated.
+- **tests**: Floci 2.6.0 (#53) renamed the default VPC and subnets (`vpc-default-<region>` to AWS-like ids, derived from the region): new ids in the five tests that use them.
+
 ## [2026-11-14] - Daily Log - CHANGELOG-IA rename, global review: toolchain, CI supply chain and sample fixes, four event-driven samples
 
 - Renamed `SPECS.md` to `CHANGELOG-IA.md` (history preserved) to match the naming convention used in sibling repositories; updated the one reference in `AGENTS.md`.

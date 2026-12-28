@@ -111,3 +111,10 @@ GitHub Actions (`.github/workflows`), on pull requests only, without any cloud c
 
 GitHub Actions is the only CI (no GitLab mirror). Renovate (`renovate.json`) is configured to keep the action digests
 and the Floci and KICS images (tag and digest, root `Taskfile.yml`) up to date.
+
+A pull request is merged only when its pipeline is green:
+
+- **Renovate** merges by itself (`platformAutomerge: false`) once every check of the pull request has succeeded, the
+  path-filtered `build-<sample>` ones included. GitHub's native auto-merge only waits for the *required* checks.
+- **Ruleset of `main`**: `pre-commit`, `codeql`, `kics` and `trivy` are the required checks. The `build-<sample>` ones
+  cannot be: a workflow skipped by its `paths` filter never reports, and the pull request would wait forever.

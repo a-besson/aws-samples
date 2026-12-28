@@ -55,6 +55,8 @@ task <sample>:e2e           # smoke test on the real account (user only)
   `destroy`, `e2e`) and `bootstrap:s3` are for the user (use `task --dry`).
 - CI never holds cloud credentials and never plans, applies or deploys. GitHub Actions (`.github/workflows`) is the
   only CI: there is no GitLab mirror.
+- Never merge on a red or pending pipeline. Renovate keeps `platformAutomerge: false` (it waits for every check) and
+  the ruleset of `main` requires the checks that run on every pull request (`pre-commit`, `codeql`, `kics`, `trivy`).
 - The state bucket is never written in code: `TF_VAR_state_bucket` in `.env` (git-ignored, see `.env.example`) feeds
   `-backend-config` and the `state_bucket` variable. Backends use native S3 locking (`use_lockfile`).
 - One customer managed KMS key for all the samples, created in `base` (`kms_key_arn` output): every stack encrypts

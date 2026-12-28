@@ -13,8 +13,10 @@
       "datasourceTemplate": "docker"
     }
   ],
+  "ignorePaths": ["**/node_modules/**"],
   "automerge": true,
   "automergeType": "pr",
+  "platformAutomerge": false,
   "automergeStrategy": "squash",
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "7 days",
