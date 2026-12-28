@@ -18,7 +18,7 @@ variables {
   floci_endpoint = "http://localhost:4566"
   state_bucket   = "floci-state"
   # the pull through cache of the base stack does not exist in the emulator: the public image, same tag and digest
-  job_image            = "public.ecr.aws/aws-cli/aws-cli:2.39.6@sha256:eccdb3ec77e159d43ca6a750a70738c546883138be7f094498294a1477ec7e42"
+  job_image            = "public.ecr.aws/aws-cli/aws-cli:2.44.5@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835"
   job_cpu_architecture = "X86_64"
 }
 
