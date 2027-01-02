@@ -1,7 +1,8 @@
 # CHANGELOG-IA.md - Decision Tracking
 
-## [2026-12-28] - Daily Log - Restore a green CI and harden dependency updates
+## [2026-12-28] - Daily Log - Restore a green CI, harden dependency updates and fix the AKHQ health check
 
+- **msk-akhq (health check)**: the target group probed `/`, which AKHQ answers with a 307 to `/ui`, so with `matcher = "200"` the targets could never be healthy: it now probes `/ui` (200 without authentication, even with the brokers unreachable, checked on the 0.29.2 container). The ECS service gets `health_check_grace_period_seconds = 60`: locally AKHQ answered after about 11 s at 0.5 CPU and 22 s at 0.25 CPU, the default grace period is 0 and the start-up time on Fargate is not measured. The Floci test mocks the ECS service, so it does not cover the grace period.
 - **msk-akhq (security)**: AKHQ `0.28.0` → `0.29.2`: the image goes from 63 HIGH/CRITICAL CVEs (2 critical) to 12 (Trivy, arm64), and 0.29.1/0.29.2 carry AKHQ authorization fixes. It moves to Micronaut 5: checked locally with the configuration of the task definition (basic auth, admin and anonymous access, MSK IAM client creation, topics of a local Kafka 3.9), not against MSK. Copy the new image to the private ECR (`crane cp`, README) before applying.
 - **tests**: Floci 2.6.0 (merged in #53, 2026-12-07) changed the IDs of its default VPC and subnets (`vpc-default-*` became AWS-style IDs, identical from one container to the next): the `floci.tftest.hcl` files still passed the old ones, so `ecs-service`, `msk-akhq`, `step-function-s3` and `ecs-task-s3` failed on a VPC or subnet lookup. The new IDs replace them.
 - **renovate**: `tests/` is scanned again (`ignorePresets`), so the test modules move with their stacks; `platformAutomerge` is off, so Renovate merges only once every check passed (GitHub auto-merge waits for none here); the CI tests the Lambda code on Python 3.13 again (#12 had moved it to 3.15) and Renovate keeps it below 3.14.
